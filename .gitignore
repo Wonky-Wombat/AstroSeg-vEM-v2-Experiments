@@ -216,3 +216,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Claude / Codex / agent tooling
+.claude/
+.agents/
+.codex/
+
+# Training artifacts
+checkpoints/
+wandb/
+vis_out/
+outputs/
