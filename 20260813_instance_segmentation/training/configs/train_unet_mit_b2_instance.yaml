@@ -1,0 +1,37 @@
+# configs/train_unet_mit_b2_instance.yaml
+# Phase-1 instance segmentation prototype: semantic (3-class) + affinity (2ch)
+# + LSD (6ch) auxiliary heads, dataset_2_ctrl only. See train_instance.py.
+experiment_name: "unet_mit_b2_instance_proto"
+
+model:
+  arch_type: "unet"
+  encoder_name: "mit_b2"
+  pretrained_path: null
+  patch_size: 224
+  num_classes: 3           # 0=background, 1=astrocyte, 2=dendrites
+  n_affinity_channels: 2   # (0,1) right-neighbor, (1,0) down-neighbor
+  n_lsd_channels: 6        # offset_y, offset_x, var_y, var_x, cov_yx, size
+  affinity_offsets: [[0, 1], [1, 0]]
+  lsd_sigma: 40.0
+
+data:
+  train_patch_roots:
+    - "/home/joeylr/datasets/dataset_2_ctrl_patches_224_instance"
+  mean: [0.5, 0.5, 0.5]
+  std: [0.5, 0.5, 0.5]
+  pre_zscore: false
+
+training:
+  batch_size: 32
+  lr: 0.00006
+  num_epochs: 50
+  patience: 5
+  device: "cuda"
+  seed: 2025
+  checkpoint_dir: "./checkpoints"
+  offline: true
+  dice_mode: "batch"
+  num_workers: 8
+  weight_semantic: 1.0
+  weight_affinity: 1.0
+  weight_lsd: 1.0

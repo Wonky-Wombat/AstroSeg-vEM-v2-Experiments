@@ -227,3 +227,9 @@ checkpoints/
 wandb/
 vis_out/
 outputs/
+
+# Independent nested git repos - not registered as submodules, left untracked here
+/20260820_Astro-Reconstruction/
+/20260820_Astro-Reconstruction_backup_pre_finetune/
+/20260813_cellpose_sam_reproduction/
+/20260813_lsd_reproduction/lsd_upstream/

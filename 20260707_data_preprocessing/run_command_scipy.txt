@@ -1,0 +1,10 @@
+SRC="/media/joeylr/Joeylr/datasets/dataset_1_mutant/images"
+OUT="/tmp/claude-1000/-home-joeylr-AstroSeg-vEM-v2-Experiments-20260626-training/048a18a0-c78b-4575-ae97-0cfdd20a0792/scratchpad/real_test/out_scipy_full"
+
+/home/joeylr/miniconda3/envs/astro/bin/python \
+  /home/joeylr/AstroSeg-vEM-v2-Experiments/20260707_data_preprocessing/cdf_match_bg.py \
+  --input "$SRC" \
+  --output "$OUT" \
+  --ref "$SRC/image_001.tif" \
+  --ignore_constant_background \
+  --workers 8
